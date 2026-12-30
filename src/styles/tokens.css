@@ -1,0 +1,31 @@
+:root {
+	--void: #08090d;
+	--deep: #101522;
+	--panel: #141a2b;
+	--blue: #3978ff;
+	--violet: #9065ff;
+	--cyan: #35d9f2;
+	--soft: #e8ecf5;
+	--muted: #9aa6bf;
+	--line: rgb(232 236 245 / 0.12);
+	--glow: rgb(53 217 242 / 0.18);
+	--shadow: 0 24px 80px rgb(0 0 0 / 0.45);
+	--header-h: 4.25rem;
+}
+
+.glass {
+	background: rgb(16 21 34 / 0.72);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+	backdrop-filter: blur(18px);
+}
+
+.scene-scrim {
+	background: linear-gradient(
+		180deg,
+		rgb(8 9 13 / 0.72) 0%,
+		rgb(8 9 13 / 0.18) 28%,
+		rgb(8 9 13 / 0.08) 62%,
+		rgb(8 9 13 / 0.78) 100%
+	);
+}

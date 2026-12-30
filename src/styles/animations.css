@@ -1,0 +1,38 @@
+@keyframes cosmos-fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes cosmos-pulse {
+	0%,
+	100% {
+		opacity: 0.45;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+.fade-up {
+	animation: cosmos-fade-up 480ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fade-up,
+	.motion-safe-only {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+html[data-motion='reduced'] .fade-up,
+html[data-motion='reduced'] .motion-safe-only {
+	animation: none !important;
+	transition: none !important;
+}

@@ -1,0 +1,8 @@
+{
+	"source": "NASA Exoplanet Archive TAP (pscomppars)",
+	"endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+	"retrieved": "2026-12-30",
+	"recordCount": 6488,
+	"license": "NASA Exoplanet Archive data; acknowledgement requested by the archive",
+	"note": "Dated snapshot bundled because the TAP service does not send browser CORS headers. Live TAP fetch is attempted first and this file is used when the browser blocks the request."
+}

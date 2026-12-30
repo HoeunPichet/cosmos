@@ -1,0 +1,222 @@
+import type { PlanetFacts } from '#lib/types/models.js';
+
+/** Values derived from NASA planetary fact sheets and the Sun fact sheet. Artistic 3D views are not photographs. */
+export const CELESTIAL_BODIES: PlanetFacts[] = [
+	{
+		slug: 'sun',
+		name: 'Sun',
+		kind: 'star',
+		tagline: 'The star that holds the Solar System together',
+		summary:
+			'The Sun is a G-type main-sequence star. Its gravity governs planetary orbits, and its light drives climate and chemistry across the system.',
+		radiusKm: 695700,
+		massKg: 1.989e30,
+		gravityMs2: 274,
+		dayHours: 609.12,
+		yearDays: null,
+		distanceAu: 0,
+		orbitalPeriodDays: null,
+		moons: 0,
+		hasRings: false,
+		meanTempC: 5505,
+		axialTiltDeg: 7.25,
+		color: '#ffb347',
+		accent: '#ff8a3d',
+		texture: 'sun',
+		source: 'NASA Sun Fact Sheet'
+	},
+	{
+		slug: 'mercury',
+		name: 'Mercury',
+		kind: 'planet',
+		tagline: 'A cratered world of extreme days and nights',
+		summary:
+			'Mercury is the smallest planet and the closest to the Sun. It has almost no atmosphere, so surface temperatures swing dramatically between day and night.',
+		radiusKm: 2439.7,
+		massKg: 3.301e23,
+		gravityMs2: 3.7,
+		dayHours: 4222.6,
+		yearDays: 88,
+		distanceAu: 0.387,
+		orbitalPeriodDays: 88,
+		moons: 0,
+		hasRings: false,
+		meanTempC: 167,
+		axialTiltDeg: 0.034,
+		color: '#b1b1b1',
+		accent: '#d9c7a3',
+		texture: 'mercury',
+		source: 'NASA Mercury Fact Sheet'
+	},
+	{
+		slug: 'venus',
+		name: 'Venus',
+		kind: 'planet',
+		tagline: 'A veiled planet with a runaway greenhouse climate',
+		summary:
+			'Venus is similar to Earth in size, but its dense carbon-dioxide atmosphere and sulfuric-acid clouds make it the hottest planetary surface in the Solar System.',
+		radiusKm: 6051.8,
+		massKg: 4.867e24,
+		gravityMs2: 8.87,
+		dayHours: 2802,
+		yearDays: 224.7,
+		distanceAu: 0.723,
+		orbitalPeriodDays: 224.7,
+		moons: 0,
+		hasRings: false,
+		meanTempC: 464,
+		axialTiltDeg: 177.4,
+		color: '#e6c27a',
+		accent: '#f0d9a0',
+		texture: 'venus',
+		source: 'NASA Venus Fact Sheet'
+	},
+	{
+		slug: 'earth',
+		name: 'Earth',
+		kind: 'planet',
+		tagline: 'The only known world with liquid-water oceans and life',
+		summary:
+			'Earth is the densest planet and the only one known to support life. Its atmosphere, magnetic field, and large moon help keep the surface comparatively stable.',
+		radiusKm: 6371,
+		massKg: 5.972e24,
+		gravityMs2: 9.8,
+		dayHours: 24,
+		yearDays: 365.2,
+		distanceAu: 1,
+		orbitalPeriodDays: 365.2,
+		moons: 1,
+		hasRings: false,
+		meanTempC: 15,
+		axialTiltDeg: 23.4,
+		color: '#3d7cff',
+		accent: '#7ad0ff',
+		texture: 'earth',
+		source: 'NASA Earth Fact Sheet'
+	},
+	{
+		slug: 'mars',
+		name: 'Mars',
+		kind: 'planet',
+		tagline: 'A cold desert world with polar ice and ancient riverbeds',
+		summary:
+			'Mars is a rocky planet with a thin atmosphere. Orbiters and rovers have found extensive evidence that liquid water once flowed on its surface.',
+		radiusKm: 3389.5,
+		massKg: 6.417e23,
+		gravityMs2: 3.71,
+		dayHours: 24.7,
+		yearDays: 687,
+		distanceAu: 1.524,
+		orbitalPeriodDays: 687,
+		moons: 2,
+		hasRings: false,
+		meanTempC: -65,
+		axialTiltDeg: 25.2,
+		color: '#c1440e',
+		accent: '#e38b5a',
+		texture: 'mars',
+		source: 'NASA Mars Fact Sheet'
+	},
+	{
+		slug: 'jupiter',
+		name: 'Jupiter',
+		kind: 'planet',
+		tagline: 'The largest planet, wrapped in storms and a faint ring',
+		summary:
+			'Jupiter is a gas giant more massive than all other planets combined. Its banded clouds and Great Red Spot are atmospheric features, not a solid surface.',
+		radiusKm: 69911,
+		massKg: 1.898e27,
+		gravityMs2: 24.79,
+		dayHours: 9.9,
+		yearDays: 4331,
+		distanceAu: 5.203,
+		orbitalPeriodDays: 4331,
+		moons: 95,
+		hasRings: true,
+		meanTempC: -110,
+		axialTiltDeg: 3.1,
+		color: '#d8b48a',
+		accent: '#f0d2a8',
+		texture: 'jupiter',
+		source: 'NASA Jupiter Fact Sheet'
+	},
+	{
+		slug: 'saturn',
+		name: 'Saturn',
+		kind: 'planet',
+		tagline: 'A gas giant defined by a bright, icy ring system',
+		summary:
+			'Saturn is the second-largest planet. Its rings are made of countless icy particles, and its low density is less than that of water.',
+		radiusKm: 58232,
+		massKg: 5.683e26,
+		gravityMs2: 10.44,
+		dayHours: 10.7,
+		yearDays: 10747,
+		distanceAu: 9.537,
+		orbitalPeriodDays: 10747,
+		moons: 146,
+		hasRings: true,
+		meanTempC: -140,
+		axialTiltDeg: 26.7,
+		color: '#e6d3a3',
+		accent: '#f3e6c0',
+		texture: 'saturn',
+		source: 'NASA Saturn Fact Sheet'
+	},
+	{
+		slug: 'uranus',
+		name: 'Uranus',
+		kind: 'planet',
+		tagline: 'An ice giant tipped onto its side',
+		summary:
+			'Uranus is an ice giant with a pale cyan atmosphere of hydrogen, helium, and methane. Its extreme axial tilt produces unusual seasons.',
+		radiusKm: 25362,
+		massKg: 8.681e25,
+		gravityMs2: 8.87,
+		dayHours: 17.2,
+		yearDays: 30589,
+		distanceAu: 19.191,
+		orbitalPeriodDays: 30589,
+		moons: 28,
+		hasRings: true,
+		meanTempC: -195,
+		axialTiltDeg: 97.8,
+		color: '#9fe3ea',
+		accent: '#c8f4f7',
+		texture: 'uranus',
+		source: 'NASA Uranus Fact Sheet'
+	},
+	{
+		slug: 'neptune',
+		name: 'Neptune',
+		kind: 'planet',
+		tagline: 'The outermost planet, with supersonic winds',
+		summary:
+			'Neptune is a distant ice giant. Methane in its atmosphere absorbs red light, giving the planet its deep blue appearance in visible-light images.',
+		radiusKm: 24622,
+		massKg: 1.024e26,
+		gravityMs2: 11.15,
+		dayHours: 16.1,
+		yearDays: 59800,
+		distanceAu: 30.07,
+		orbitalPeriodDays: 59800,
+		moons: 16,
+		hasRings: true,
+		meanTempC: -200,
+		axialTiltDeg: 28.3,
+		color: '#3d6bff',
+		accent: '#7aa2ff',
+		texture: 'neptune',
+		source: 'NASA Neptune Fact Sheet'
+	}
+];
+
+export const PLANETS = CELESTIAL_BODIES.filter((body) => body.kind === 'planet');
+
+export function getBody(slug: string): PlanetFacts | undefined {
+	return CELESTIAL_BODIES.find((body) => body.slug === slug);
+}
+
+export function getPlanet(slug: string): PlanetFacts | undefined {
+	return PLANETS.find((planet) => planet.slug === slug);
+}

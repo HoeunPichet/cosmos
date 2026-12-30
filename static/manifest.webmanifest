@@ -1,0 +1,17 @@
+{
+	"name": "COSMOS — Interactive Universe Explorer",
+	"short_name": "COSMOS",
+	"description": "An immersive static 3D universe explorer.",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#08090D",
+	"theme_color": "#08090D",
+	"icons": [
+		{
+			"src": "/icon.svg",
+			"sizes": "any",
+			"type": "image/svg+xml",
+			"purpose": "any"
+		}
+	]
+}
