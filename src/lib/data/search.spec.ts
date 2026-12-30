@@ -11,6 +11,7 @@ describe('searchLocal', () => {
 		expect(searchLocal('mars')[0]?.title).toBe('Mars');
 		expect(searchLocal('mars').some((hit) => hit.title === 'Mars')).toBe(true);
 		expect(searchLocal('gallery').some((hit) => hit.href === '/gallery')).toBe(true);
+		expect(searchLocal('light-time').some((hit) => hit.href === '/light-time')).toBe(true);
 		expect(searchLocal('zzzz-no-match')).toHaveLength(0);
 	});
 });

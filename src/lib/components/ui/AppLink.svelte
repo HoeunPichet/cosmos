@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { rememberShareHref } from '#lib/utils/share-query.js';
 
 	let {
 		href,
@@ -18,6 +19,7 @@
 	const slug = $derived(path.split('/').filter(Boolean).at(-1) ?? '');
 
 	function rememberQuery() {
+		rememberShareHref(href);
 		if (!href.includes('?')) return;
 		const stop = href.split('stop=')[1];
 		if (stop) sessionStorage.setItem('cosmos.journey-stop', stop);
@@ -70,6 +72,33 @@
 	<a href={resolve('/compare')} class={className} aria-label={ariaLabel}>{@render children()}</a>
 {:else if path === '/collection'}
 	<a href={resolve('/collection')} class={className} aria-label={ariaLabel}>{@render children()}</a>
+{:else if path === '/light-time'}
+	<a href={resolve('/light-time')} class={className} aria-label={ariaLabel} onclick={rememberQuery}>
+		{@render children()}
+	</a>
+{:else if path === '/scale'}
+	<a href={resolve('/scale')} class={className} aria-label={ariaLabel} onclick={rememberQuery}>
+		{@render children()}
+	</a>
+{:else if path === '/playground'}
+	<a href={resolve('/playground')} class={className} aria-label={ariaLabel}>{@render children()}</a>
+{:else if path === '/radar'}
+	<a href={resolve('/radar')} class={className} aria-label={ariaLabel}>{@render children()}</a>
+{:else if path === '/observer'}
+	<a href={resolve('/observer')} class={className} aria-label={ariaLabel} onclick={rememberQuery}>
+		{@render children()}
+	</a>
+{:else if path === '/photographer'}
+	<a
+		href={resolve('/photographer')}
+		class={className}
+		aria-label={ariaLabel}
+		onclick={rememberQuery}
+	>
+		{@render children()}
+	</a>
+{:else if path === '/passport'}
+	<a href={resolve('/passport')} class={className} aria-label={ariaLabel}>{@render children()}</a>
 {:else}
 	<a href={resolve('/')} class={className} aria-label={ariaLabel}>{@render children()}</a>
 {/if}

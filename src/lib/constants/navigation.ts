@@ -6,6 +6,13 @@ export const NAV_ITEMS = [
 ] as const;
 
 export const MORE_NAV_ITEMS = [
+	{ href: '/light-time', label: 'Light-Time' },
+	{ href: '/scale', label: 'Scale' },
+	{ href: '/playground', label: 'Playground' },
+	{ href: '/radar', label: 'Radar' },
+	{ href: '/observer', label: 'Observer' },
+	{ href: '/photographer', label: 'Photographer' },
+	{ href: '/passport', label: 'Passport' },
 	{ href: '/phenomena', label: 'Phenomena' },
 	{ href: '/time-machine', label: 'Time Machine' },
 	{ href: '/earth', label: 'Earth' },

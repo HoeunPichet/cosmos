@@ -10,6 +10,7 @@
 	import type { HelioPosition } from '#lib/types/models.js';
 	import { unlockAchievement } from '#lib/storage/achievements.js';
 	import { formatNumber } from '#lib/utils/format.js';
+	import AppLink from '#lib/components/ui/AppLink.svelte';
 
 	let date = $state('2026-12-30');
 	let positions = $state<HelioPosition[]>([]);
@@ -39,6 +40,11 @@
 		Explore heliocentric planetary positions from 1800 to 2100 using published mean orbital periods,
 		eccentricities, and J2000 mean longitudes. These are educational approximations, not JPL
 		Horizons vectors.
+	</p>
+	<p class="mt-2 text-sm">
+		<AppLink class="text-cyan" href="/observer">
+			Open Observer Mode for time playback and coordinates
+		</AppLink>
 	</p>
 	<div class="mt-4">
 		<StatusBanner

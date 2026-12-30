@@ -5,6 +5,7 @@
 	import LucideIcon from '#lib/components/ui/LucideIcon.svelte';
 	import { searchLocal } from '#lib/data/search.js';
 	import { splitHref } from '#lib/utils/href.js';
+	import { rememberShareHref } from '#lib/utils/share-query.js';
 	import { searchExoplanetsInWorker } from '#lib/workers/client.js';
 	import { EXOPLANET_SNAPSHOT } from '#lib/constants/site.js';
 	import type { SearchHit } from '#lib/types/models.js';
@@ -22,6 +23,7 @@
 
 	async function go(href: string) {
 		close();
+		rememberShareHref(href);
 		const { path, query: search } = splitHref(href);
 		if (path.startsWith('/planet/')) {
 			await goto(resolve('/planet/[slug]', { slug: path.slice(8) }));
@@ -55,6 +57,13 @@
 		if (path === '/missions') return goto(resolve('/missions'));
 		if (path === '/compare') return goto(resolve('/compare'));
 		if (path === '/collection') return goto(resolve('/collection'));
+		if (path === '/light-time') return goto(resolve('/light-time'));
+		if (path === '/scale') return goto(resolve('/scale'));
+		if (path === '/playground') return goto(resolve('/playground'));
+		if (path === '/radar') return goto(resolve('/radar'));
+		if (path === '/observer') return goto(resolve('/observer'));
+		if (path === '/photographer') return goto(resolve('/photographer'));
+		if (path === '/passport') return goto(resolve('/passport'));
 		await goto(resolve('/'));
 	}
 

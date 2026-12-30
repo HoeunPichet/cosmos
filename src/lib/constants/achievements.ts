@@ -48,6 +48,31 @@ export const ACHIEVEMENT_DEFS = [
 		id: 'photographer',
 		title: 'Photographer',
 		description: 'Capture a 3D scene in photo mode.'
+	},
+	{
+		id: 'light-traveler',
+		title: 'Light traveler',
+		description: 'Measure a light-travel time in Light-Time Travel.'
+	},
+	{
+		id: 'scale-traveler',
+		title: 'Scale traveler',
+		description: 'Open the Scale of the Universe journey.'
+	},
+	{
+		id: 'playground-experimenter',
+		title: 'Playground experimenter',
+		description: 'Run a Cosmic Physics Playground experiment.'
+	},
+	{
+		id: 'radar-watcher',
+		title: 'Radar watcher',
+		description: 'Load the Cosmic Discovery Radar.'
+	},
+	{
+		id: 'observer',
+		title: 'Observer',
+		description: 'Calculate a sky in Observer Mode.'
 	}
 ] as const;
 

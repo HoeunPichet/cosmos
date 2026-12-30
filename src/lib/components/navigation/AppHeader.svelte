@@ -6,10 +6,12 @@
 	import { resolve } from '$app/paths';
 	import { preferences, updatePreferences } from '#lib/stores/preferences.svelte.js';
 	import { startAmbient, stopAmbient } from '#lib/audio/ambient.js';
+	import KeyboardShortcuts from '#lib/components/navigation/KeyboardShortcuts.svelte';
 
 	let menuOpen = $state(false);
 	let moreOpen = $state(false);
 	let searchOpen = $state(false);
+	let shortcutsOpen = $state(false);
 
 	function isActive(href: string) {
 		return page.url.pathname === href;
@@ -127,3 +129,4 @@
 {/if}
 
 <CommandPalette bind:open={searchOpen} />
+<KeyboardShortcuts bind:open={shortcutsOpen} onSearch={() => (searchOpen = true)} />

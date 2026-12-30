@@ -50,7 +50,8 @@
 			<p class="mt-4 max-w-md text-lg text-muted">{SITE.tagline}</p>
 			<div class="mt-6 flex flex-wrap gap-3">
 				<Button href="/solar-system">Enter the Solar System</Button>
-				<Button href="/journey" variant="ghost">Begin the Deep Space Journey</Button>
+				<Button href="/light-time" variant="ghost">Travel by light-time</Button>
+				<Button href="/scale" variant="ghost">Explore cosmic scale</Button>
 			</div>
 			<p class="mt-4 text-xs text-muted">
 				Press Ctrl/Cmd + K to search. The 3D Earth is an artistic visualization.
