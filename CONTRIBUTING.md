@@ -16,15 +16,19 @@ Use pnpm for every install, add, remove, and script command. Do not generate `pa
 
 ### A data provider
 
+See `docs/adding-providers.md`. In short:
+
 1. Add a Zod schema in `src/lib/data/schemas`.
 2. Map the provider payload into an internal model in `src/lib/data/mappers`.
 3. Fetch, cache, and return a `Result` from `src/lib/data/providers`.
 4. Keep UI components independent of provider-specific field names.
 5. Document CORS, keys, rate limits, and attribution.
 
+The NOAA SWPC provider and `src/lib/examples/provider-contract.ts` are the reference examples. COSMOS does not use a plugin framework.
+
 ### A celestial object
 
-Add a record to `src/lib/constants/planets.ts`. Planet detail routes are generated from that list. Moons belong in `src/lib/constants/moons.ts` and render at `/object/[slug]`.
+See `docs/adding-objects.md`. Add a record to `src/lib/constants/planets.ts`. Planet detail routes are generated from that list. Moons belong in `src/lib/constants/moons.ts` and render at `/object/[slug]`.
 
 ### A route
 

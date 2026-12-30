@@ -136,3 +136,66 @@ test('compare page shows two worlds', async ({ page }) => {
 	await expect(page.getByRole('columnheader', { name: 'Earth' })).toBeVisible();
 	await expect(page.getByRole('columnheader', { name: 'Mars' })).toBeVisible();
 });
+
+test('light-time travel shows a solar look-back time', async ({ page }) => {
+	await page.goto('/light-time?object=sun');
+	await expect(page.getByRole('heading', { name: 'Light-Time Travel' })).toBeVisible();
+	await expect(page.getByText('8.32 minutes').first()).toBeVisible();
+	await page.goto('/light-time?object=cmb');
+	await expect(page.getByText(/billion years/).first()).toBeVisible();
+	await expect(page.getByText(/Cosmological look-back/)).toBeVisible();
+});
+
+test('scale journey can jump to the milky way', async ({ page }) => {
+	await page.goto('/scale');
+	await expect(page.getByRole('heading', { name: 'Human scale' })).toBeVisible();
+	await page.getByRole('button', { name: 'Milky Way' }).click();
+	await expect(page.getByRole('heading', { name: 'Milky Way' })).toBeVisible();
+});
+
+test('physics playground classifies an orbit', async ({ page }) => {
+	await page.goto('/playground');
+	await expect(page.getByRole('heading', { name: 'Cosmic Physics Playground' })).toBeVisible();
+	await expect(page.getByText(/Regime:/)).toBeVisible();
+});
+
+test('discovery radar loads sourced items or labeled fallbacks', async ({ page }) => {
+	await page.goto('/radar');
+	await expect(page.getByRole('heading', { name: 'Cosmic Discovery Radar' })).toBeVisible();
+	await expect(page.getByText(/Last assembled/)).toBeVisible({ timeout: 20000 });
+	await expect(page.getByRole('heading', { name: 'Cosmic Discovery Radar' })).toBeVisible();
+});
+
+test('observer mode shows approximate coordinates', async ({ page }) => {
+	await page.goto('/observer?time=2026-12-30T12:00');
+	await expect(page.getByRole('heading', { name: 'Observer Mode' })).toBeVisible();
+	await expect(page.getByText(/Approx. RA/).first()).toBeVisible();
+});
+
+test('photographer and passport pages load', async ({ page }) => {
+	await page.goto('/photographer?object=mars&preset=rim');
+	await expect(page.getByRole('heading', { name: 'Frame a world' })).toBeVisible();
+	await page.goto('/passport');
+	await expect(page.getByRole('heading', { name: 'Exploration passport' })).toBeVisible();
+});
+
+test('command palette opens a new experience', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.getByRole('heading', { name: 'COSMOS' })).toBeVisible();
+	await expect(async () => {
+		await page.keyboard.press('Control+K');
+		await expect(page.getByPlaceholder('Search planets, routes, and experiences')).toBeVisible();
+	}).toPass();
+	await page.getByPlaceholder('Search planets, routes, and experiences').fill('light-time');
+	await page.getByRole('button', { name: /Light-Time/ }).click();
+	await expect(page.getByRole('heading', { name: 'Light-Time Travel' })).toBeVisible();
+});
+
+test('unsupported WebGL still shows a readable fallback', async ({ page }) => {
+	await page.addInitScript(() => {
+		HTMLCanvasElement.prototype.getContext = () => null;
+	});
+	await page.goto('/solar-system');
+	await expect(page.getByRole('heading', { name: 'Solar System' })).toBeVisible();
+	await expect(page.getByText(/WebGL|3D|unavailable|fallback/i).first()).toBeVisible();
+});

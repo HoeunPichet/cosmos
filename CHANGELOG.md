@@ -8,3 +8,4 @@
 - Package management migrated to pnpm with a pinned `packageManager` version
 - Advanced experiences: Deep Space Journey, Cosmic Atlas, Phenomena Simulator, Time Machine, Earth Observation, and local missions
 - Cinematic mode, photo capture, optional ambient audio, comparison, shareable links, achievements, PWA support, and visual regression checks
+- Beyond the Known experiences: Light-Time Travel, Scale of the Universe, Physics Playground, Discovery Radar, Observer Mode, Photographer, and Exploration Passport

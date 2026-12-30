@@ -35,4 +35,6 @@ API failures return a `Result` with an error and, where possible, labeled fallba
 - Orbital approximations and exoplanet snapshot search can run in Web Workers, with main-thread fallbacks.
 - Dexie schema version 2 stores missions and achievements beside favorites, history, and cache.
 - A service worker precaches the built app shell and static assets for offline reuse.
-- Shareable URLs carry selected objects, journey stops, comparison pairs, and Time Machine dates.
+- Shareable URLs carry selected objects, journey stops, comparison pairs, Time Machine dates, light-time targets, scale stops, observer timestamps, and photographer presets.
+- Light-Time Travel, Scale of the Universe, Physics Playground, Discovery Radar, Observer Mode, Photographer, and Passport are additional static routes.
+- Discovery Radar combines NOAA SWPC, NASA news, APOD, NeoWs, NASA imagery, and the exoplanet catalog, labeling live, cache, snapshot, and sample origins.

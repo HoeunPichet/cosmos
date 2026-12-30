@@ -9,7 +9,7 @@ The 3D layer lives in `src/lib/engine` and feature scenes in `src/lib/features`.
 - `CelestialBody` renders procedural planets, optional rings, and selection clicks.
 - `OrbitPath` draws orbital ellipses as line loops.
 - `CinematicCamera` provides a perspective camera, orbit controls, and short focus transitions when the selected object changes.
-- Feature scenes assemble these pieces for home, Solar System, planet detail, Deep Space Journey, phenomena, Time Machine, and atlas objects.
+- Feature scenes assemble these pieces for home, Solar System, planet detail, Deep Space Journey, phenomena, Time Machine, atlas objects, Light-Time Travel, Scale of the Universe, the Physics Playground, and the Photographer.
 - The Solar System camera can follow a selected moving planet without writing Svelte state every frame.
 
 ## Performance rules

@@ -13,6 +13,7 @@ COSMOS is an independent open-source project. It is not affiliated with or endor
 - Deep Space Journey from Earth to the heliosphere, Milky Way, and a deep-field view
 - Cosmic Atlas, moon details, object comparison, and shareable exploration links
 - Cosmic Phenomena Simulator and Cosmic Time Machine with labeled scientific limits
+- Light-Time Travel, Scale of the Universe, Physics Playground, Discovery Radar, Observer Mode, Photographer, and a local Exploration Passport
 - Planet detail pages with published reference facts and related NASA imagery
 - Exoplanet search and filters
 - Near-Earth object tracker with units, dates, and non-sensational copy
@@ -88,6 +89,8 @@ Browser-side keys are visible to users. The app works without a personal key by 
 - NASA NeoWs: `https://api.nasa.gov/neo/rest/v1/feed`
 - NASA Exoplanet Archive TAP, with a bundled snapshot because the TAP service does not send browser CORS headers
 - NASA/NOAA DSCOVR EPIC: `https://epic.gsfc.nasa.gov/api/natural`
+- NOAA SWPC planetary K-index and GOES X-ray JSON
+- NASA public news RSS: `https://www.nasa.gov/feed/`
 - NASA planetary fact sheets for Solar System reference values
 
 See `docs/data-sources-and-attribution.md`.
