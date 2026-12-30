@@ -13,6 +13,20 @@ export class HttpError extends Error {
 
 const inflight = new Map<string, Promise<unknown>>();
 
+export async function fetchText(
+	url: string,
+	options: { timeoutMs?: number; retries?: number; headers?: HeadersInit } = {}
+): Promise<string> {
+	const existing = inflight.get(url);
+	if (existing) return existing as Promise<string>;
+
+	const task = requestTextWithRetry(url, options).finally(() => {
+		inflight.delete(url);
+	});
+	inflight.set(url, task);
+	return task;
+}
+
 export async function fetchJson<T>(
 	url: string,
 	options: { timeoutMs?: number; retries?: number; headers?: HeadersInit } = {}
@@ -44,6 +58,54 @@ async function requestWithRetry<T>(
 		}
 	}
 	throw lastError;
+}
+
+async function requestTextWithRetry(
+	url: string,
+	options: { timeoutMs?: number; retries?: number; headers?: HeadersInit }
+): Promise<string> {
+	const retries = options.retries ?? 2;
+	let lastError: unknown;
+	for (let attempt = 0; attempt <= retries; attempt += 1) {
+		try {
+			return await requestTextOnce(url, options);
+		} catch (error) {
+			lastError = error;
+			const retryable = error instanceof HttpError ? error.retryable : true;
+			if (!retryable || attempt === retries) break;
+			await wait(300 * 2 ** attempt);
+		}
+	}
+	throw lastError;
+}
+
+async function requestTextOnce(
+	url: string,
+	options: { timeoutMs?: number; headers?: HeadersInit }
+): Promise<string> {
+	const controller = new AbortController();
+	const timeout = setTimeout(() => controller.abort(), options.timeoutMs ?? REQUEST_TIMEOUT_MS);
+	try {
+		const response = await fetch(url, { signal: controller.signal, headers: options.headers });
+		if (response.status === 429) {
+			throw new HttpError('Rate limit reached', 429, true);
+		}
+		if (!response.ok) {
+			throw new HttpError(
+				`Request failed with ${response.status}`,
+				response.status,
+				response.status >= 500
+			);
+		}
+		return await response.text();
+	} catch (error) {
+		if (error instanceof DOMException && error.name === 'AbortError') {
+			throw new HttpError('Request timed out', 408, true);
+		}
+		throw error;
+	} finally {
+		clearTimeout(timeout);
+	}
 }
 
 async function requestOnce<T>(

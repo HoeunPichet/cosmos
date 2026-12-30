@@ -13,6 +13,8 @@ export const EXOPLANET_SNAPSHOT = '/data/exoplanets-snapshot.json';
 export const EXOPLANET_SNAPSHOT_META = '/data/exoplanets-snapshot.meta.json';
 export const EPIC_API = 'https://epic.gsfc.nasa.gov/api/natural';
 export const EPIC_ARCHIVE = 'https://epic.gsfc.nasa.gov/archive/natural';
+export const SWPC_KP = 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json';
+export const NASA_NEWS_FEED = 'https://www.nasa.gov/feed/';
 
 export const REQUEST_TIMEOUT_MS = 12_000;
 export const CACHE_TTL_MS = {
@@ -20,5 +22,7 @@ export const CACHE_TTL_MS = {
 	gallery: 1000 * 60 * 60 * 12,
 	asteroids: 1000 * 60 * 30,
 	exoplanets: 1000 * 60 * 60 * 24,
-	epic: 1000 * 60 * 60 * 6
+	epic: 1000 * 60 * 60 * 6,
+	solar: 1000 * 60 * 10,
+	news: 1000 * 60 * 30
 } as const;
